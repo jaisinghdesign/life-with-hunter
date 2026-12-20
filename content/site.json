@@ -153,8 +153,12 @@
         "value": "Data Analyst @ Credibl"
       },
       {
-        "label": "Studied at",
-        "value": "Savitribai Phule Pune University"
+        "label": "Works",
+        "value": "Hybrid — laptop some days, office others"
+      },
+      {
+        "label": "Studied",
+        "value": "B.E. Computer Science, SPPU · First Class"
       },
       {
         "label": "Superpower",
@@ -169,7 +173,7 @@
         "value": "[Year]"
       }
     ],
-    "job": "By day I’m a Data Analyst at Credibl — the person who takes raw, messy data and turns it into dashboards, trends and decisions people can actually use. SQL, Python, Power BI, Tableau, Excel: that’s the toolkit. Data cleaning is weirdly therapeutic, and storytelling is the best part — which, honestly, is the same thing I do here, just with ghats instead of KPIs. Weekdays are for queries; weekends are for the long way home.",
+    "job": "By day I’m a Data Analyst at Credibl in Pune — the person who takes raw, messy data and turns it into dashboards, trends and decisions people can actually use. Before that I spent seven months as a Data Science Intern at Futurion Tech, doing exploratory analysis, machine learning and a little NLP in Python. My toolkit is SQL, Python, Power BI, Tableau, Excel and statistics. Data cleaning is weirdly therapeutic, and storytelling is the best part — which, honestly, is the same thing I do here, just with ghats instead of KPIs.",
     "hobbies": [
       {
         "title": "Riding, obviously",
@@ -239,6 +243,45 @@
         "label": "Dream ride",
         "value": "[e.g. Manali → Leh]"
       }
+    ],
+    "timeline": [
+      {
+        "when": "2021 – 2024",
+        "title": "B.E. Computer Science",
+        "place": "Savitribai Phule Pune University",
+        "note": "Graduated First Class. Learned to code; also learned every chai tapri near campus."
+      },
+      {
+        "when": "Sep 2024 – Mar 2025",
+        "title": "Data Science Intern",
+        "place": "Futurion Tech · Remote",
+        "note": "Python, exploratory data analysis, machine learning and NLP."
+      },
+      {
+        "when": "Mar 2025 – now",
+        "title": "Data Analyst",
+        "place": "Credibl · Pune, hybrid",
+        "note": "SQL, statistics and Power BI dashboards that turn raw data into smart decisions."
+      },
+      {
+        "when": "Every weekend",
+        "title": "Rider & writer",
+        "place": "Life with Hunter",
+        "note": "Ghats, monsoon fog, chai stops — and this journal."
+      }
+    ],
+    "skills": [
+      "SQL",
+      "Python",
+      "Power BI",
+      "Tableau",
+      "Advanced Excel",
+      "Statistics",
+      "Machine learning",
+      "NLP",
+      "Data storytelling",
+      "Ghat navigation",
+      "Chai reviewing"
     ]
   }
 }

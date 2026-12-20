@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "7"
+ASSET_VERSION = "8"
 
 
 def esc(s):
@@ -742,6 +742,8 @@ def page_about(settings):
     facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("quick_facts", []))
     hobbies = "".join('<div class="hobby"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(h.get("title")), esc(h.get("text"))) for i, h in enumerate(about.get("hobbies", [])))
     day = "".join('<li><span class="day__time">%s</span><span>%s</span></li>' % (esc(x.get("time")), esc(x.get("text"))) for x in about.get("day", []))
+    timeline = "".join('<li class="tl"><span class="tl__when">%s</span><div><h3>%s</h3><span class="label">%s</span><p>%s</p></div></li>' % (esc(x.get("when")), esc(x.get("title")), esc(x.get("place")), esc(x.get("note"))) for x in about.get("timeline", []))
+    skills = "".join('<span class="skill">%s</span>' % esc(x) for x in about.get("skills", []))
     favs = "".join('<div class="fav"><span class="label">%s</span><b>%s</b></div>' % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("favourites", []))
     offers = "".join('<div class="offer"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(o.get("title")), esc(o.get("text"))) for i, o in enumerate(about.get("offers", [])))
     email = about.get("email", "")
@@ -772,7 +774,12 @@ def page_about(settings):
       <span class="label rust">03 — The day job</span>
       <h2 class="display-l">Nine to six, <em>then the long way home</em></h2>
       <div class="prose"><p>{job}</p></div>
+      <div class="skills">{skills}</div>
     </div>
+  </div>
+  <div class="timeline-wrap">
+    <h3 class="display-m">The CV, <em>but make it fun</em></h3>
+    <ol class="timeline">{timeline}</ol>
   </div>
 </section>
 <section class="section section--deep">
@@ -820,7 +827,7 @@ def page_about(settings):
   </div>
 </section>""".format(intro=esc(about.get("intro", "")), paras=paras, beliefs=beliefs, spec=spec, offers=offers, contact=contact,
                      email_txt=(esc(email) + " · ") if email else "", ig=INSTAGRAM,
-                     facts=facts, job=esc(about.get("job", "")), hobbies=hobbies, day=day, favs=favs)
+                     facts=facts, job=esc(about.get("job", "")), hobbies=hobbies, day=day, favs=favs, timeline=timeline, skills=skills)
     return layout("About", body, settings, active="About me", description=about.get("intro", ""), image="/img/portrait.jpg", path="/about/")
 
 

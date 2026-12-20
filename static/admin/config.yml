@@ -124,6 +124,15 @@ collections:
                   - { label: Label, name: label, widget: string }
                   - { label: Value, name: value, widget: string }
               - { label: About the day job, name: job, widget: text }
+              - { label: Skills, name: skills, widget: list }
+              - label: Career timeline
+                name: timeline
+                widget: list
+                fields:
+                  - { label: When, name: when, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Where, name: place, widget: string }
+                  - { label: Note, name: note, widget: string }
               - label: Hobbies (off the bike)
                 name: hobbies
                 widget: list
