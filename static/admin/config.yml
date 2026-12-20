@@ -1,0 +1,138 @@
+# Decap CMS — the writing desk at /admin
+# Sign-in: GitHub via Netlify's OAuth provider. Replace OWNER/REPO below
+# with the GitHub repository that holds this site.
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+  commit_messages:
+    create: "New {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Delete {{collection}}: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+media_folder: static/img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: stories
+    label: Stories
+    label_singular: Story
+    description: Long-form ride stories. Each one gets its own page and shows up on the homepage.
+    folder: content/stories
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: "Italic words in title (optional)", name: title_italic, widget: string, required: false, hint: "Copy a phrase from the title to set it in italics, e.g. 'loving every metre'" }
+      - { label: Publish date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
+      - label: Category
+        name: category
+        widget: select
+        options: ["Monsoon rides", "Ghats", "Coast", "Chai stops", "Riding solo", "Group rides", "Gear", "Milestones"]
+      - { label: Read time, name: read_time, widget: string, default: "5 min read" }
+      - { label: "Short excerpt (for cards)", name: excerpt, widget: text }
+      - { label: "Deck (subtitle under the headline)", name: deck, widget: text, required: false }
+      - { label: Cover photo, name: image, widget: image }
+      - { label: Cover photo description, name: image_alt, widget: string, required: false, hint: "Describe the photo for screen readers" }
+      - { label: Cover photo caption, name: image_caption, widget: string, required: false }
+      - { label: "Handwritten note under photo", name: image_note, widget: string, required: false }
+      - { label: Feature on homepage, name: featured, widget: boolean, default: false, hint: "The newest featured story becomes the big one on the homepage" }
+      - { label: "Pull quote (shown on homepage when featured)", name: pull_quote, widget: text, required: false }
+      - { label: Story, name: body, widget: markdown, hint: "Use ## for subheadings and > for a pull quote. Add a photo caption by writing it in the image title." }
+      - label: Handwritten margin notes
+        name: margin_notes
+        widget: list
+        required: false
+        field: { label: Note, name: note, widget: string }
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+      - { label: "Ride log: route (leave empty to hide the ride log)", name: route_name, widget: string, required: false }
+      - { label: "Ride log: distance", name: distance, widget: string, required: false }
+      - { label: "Ride log: ride time", name: ride_time, widget: string, required: false }
+      - { label: "Ride log: road", name: road, widget: string, required: false }
+      - { label: "Ride log: fuel stop", name: fuel_stop, widget: string, required: false }
+      - { label: "Ride log: chai stops", name: chai_stops, widget: string, required: false }
+      - { label: "Ride log: best season", name: best_season, widget: string, required: false }
+      - { label: "Ride log: twistiness (1–3)", name: twistiness, widget: number, value_type: int, min: 1, max: 3, required: false }
+      - { label: "Ride log: GPX file", name: gpx, widget: file, required: false }
+      - { label: Hide from site (draft), name: draft, widget: boolean, default: false }
+
+  - name: notes
+    label: Field notes
+    label_singular: Field note
+    description: Tiny thoughts, shown as notebook cards on the homepage (newest 3).
+    folder: content/notes
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: place
+    summary: "{{date}} · {{place}}"
+    fields:
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
+      - { label: Where, name: place, widget: string, hint: "e.g. petrol pump, NH48" }
+      - { label: Note, name: text, widget: text }
+      - { label: Card colour, name: color, widget: select, options: [white, lilac], default: white }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Homepage, routes & about
+        file: content/site.json
+        fields:
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: "Site description (for Google)", name: description, widget: text }
+          - { label: "Site URL", name: site_url, widget: string, required: false, hint: "e.g. https://lifewithhunter.netlify.app" }
+          - { label: Hero kicker, name: hero_kicker, widget: string }
+          - { label: Hero intro, name: hero_lede, widget: text }
+          - { label: Ticker lines, name: ticker, widget: list }
+          - label: Stats
+            name: stats
+            widget: list
+            fields:
+              - { label: Number, name: number, widget: string }
+              - { label: Label, name: label, widget: string }
+          - label: Routes
+            name: routes
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Route, name: name, widget: string }
+              - { label: Distance, name: distance, widget: string }
+              - { label: Best season, name: season, widget: string }
+              - { label: "Twistiness (1–3)", name: twistiness, widget: number, value_type: int, min: 1, max: 3 }
+          - label: Instagram grid photos
+            name: instagram_images
+            widget: list
+            field: { label: Photo, name: photo, widget: image }
+          - label: About page
+            name: about
+            widget: object
+            fields:
+              - { label: Intro, name: intro, widget: text }
+              - { label: Story paragraphs, name: story, widget: list, field: { label: Paragraph, name: p, widget: text } }
+              - label: Beliefs
+                name: beliefs
+                widget: list
+                fields:
+                  - { label: Belief, name: belief, widget: string }
+                  - { label: Detail, name: detail, widget: string }
+              - label: Bike spec sheet
+                name: bike
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Value, name: value, widget: string }
+              - label: Work-with-me offers
+                name: offers
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+              - { label: Contact email, name: email, widget: string, required: false }
