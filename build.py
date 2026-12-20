@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "8"
+ASSET_VERSION = "10"
 
 
 def esc(s):
@@ -446,7 +446,12 @@ def page_home(stories, notes, settings):
 </section>""".format(img=esc(featured.get("quote_image") or "/img/pov-hairpin.jpg"), q=esc(quote), t=esc(featured.get("title", "").split(":")[0]),
                      d=esc(featured["date_obj"].strftime("%b %Y")))
 
-    ig = "".join('<a href="%s" rel="noopener"><img src="%s" alt="" loading="lazy"></a>' % (INSTAGRAM, esc(src)) for src in settings.get("instagram_images", []))
+    posts = [u.strip() for u in (settings.get("instagram_posts") or []) if isinstance(u, str) and "instagram.com/" in u][:6]
+    if posts:
+        ig = '<div class="ig-feed">%s</div><script async src="https://www.instagram.com/embed.js"></script>' % "".join(
+            '<div class="ig-post"><blockquote class="instagram-media" data-instgrm-permalink="%s" data-instgrm-version="14"><a href="%s" rel="noopener">View this post on Instagram</a></blockquote></div>' % (esc(u.split("?")[0]), esc(u.split("?")[0])) for u in posts)
+    else:
+        ig = '<div class="ig-grid">%s</div>' % "".join('<a href="%s" rel="noopener"><img src="%s" alt="" loading="lazy"></a>' % (INSTAGRAM, esc(src)) for src in settings.get("instagram_images", []))
 
     body = """
 <div class="wrap hero">
@@ -540,12 +545,12 @@ def page_home(stories, notes, settings):
   </div>
 </section>
 
-<section class="wrap" style="padding-block:112px">
+<section class="wrap" id="instagram" style="padding-block:112px">
   <div class="section-head" style="margin-bottom:32px">
-    <h2 class="display-l">{site}, <em>in squares</em></h2>
-    <a class="link" href="{igurl}" rel="noopener">@whatever.sassy →</a>
+    <div><span class="pill pill--pink">Fresh from the gram 📸</span><h2 class="display-l">{site}, <em>in squares</em></h2></div>
+    <a class="btn" href="{igurl}" rel="noopener">Follow @whatever.sassy</a>
   </div>
-  <div class="ig-grid">{ig}</div>
+  {ig}
 </section>
 """.format(kicker=esc(settings.get("hero_kicker", "")), lede=esc(settings.get("hero_lede", "")),
            feat_url=story_url(featured) if featured else "/stories/", ride_card=ride_card, stats=stats,

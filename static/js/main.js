@@ -116,3 +116,133 @@
   });
   q.addEventListener("input", render);
 })();
+
+// =====================================================================
+// Funky motion layer: bouncy words, scroll stickers, flip-in cards,
+// confetti, bike cursor with chai sparkles, velocity-skew tapes.
+// =====================================================================
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  var root = document.documentElement;
+  root.classList.add("fx");
+
+  // 1. Headlines bounce in word by word
+  function splitWords(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var w = document.createElement("span");
+            w.className = "w";
+            w.style.setProperty("--i", i++);
+            w.textContent = p;
+            frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== "svg") {
+          walk(n);
+        }
+      });
+    })(el);
+  }
+  var heads = document.querySelectorAll(".display-xxl, .display-xl, .display-l");
+  heads.forEach(function (h) { splitWords(h); h.classList.add("words"); });
+
+  // 3. Cards flip & tilt in as you scroll
+  var flips = document.querySelectorAll(".card, .tl, .hobby, .ig-post, .note, .offer, .fav, .pn, .stats > div, .story-list li");
+  flips.forEach(function (el, n) { el.classList.add("flip-in"); el.style.setProperty("--d", (n % 3) * 90 + "ms"); });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    heads.forEach(function (h) { io.observe(h); });
+    flips.forEach(function (f) { io.observe(f); });
+  } else {
+    heads.forEach(function (h) { h.classList.add("on"); });
+    flips.forEach(function (f) { f.classList.add("on"); });
+  }
+
+  // 2. Stickers drift with scroll + 6. tapes skew with scroll speed
+  var floaters = Array.prototype.slice.call(document.querySelectorAll(".emoji, .sticker, .tag-sticker, .hot, .pill"));
+  floaters.forEach(function (el, n) { el.dataset.speed = ((n % 4) + 1) * (n % 2 ? -0.05 : 0.07); });
+  var tapes = document.querySelector(".tape");
+  var lastY = scrollY, vel = 0, ticking = false;
+  function frame() {
+    var y = scrollY;
+    vel = vel * 0.8 + (y - lastY) * 0.2;
+    lastY = y;
+    floaters.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var off = (r.top + r.height / 2 - innerHeight / 2) * parseFloat(el.dataset.speed);
+      el.style.translate = "0 " + off.toFixed(1) + "px";
+    });
+    if (tapes) tapes.style.setProperty("--sk", Math.max(-6, Math.min(6, vel * 0.25)).toFixed(2) + "deg");
+    if (Math.abs(vel) > 0.1) requestAnimationFrame(frame); else ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+
+  // 4. Confetti burst on buttons, chips and stickers
+  var bits = ["✨", "☕", "🏍️", "💛", "🌸", "⚡"];
+  var colors = ["#FF5FA2", "#D8F25C", "#4D6BFE", "#F2A93B", "#C9B8E0"];
+  function burst(x, y) {
+    for (var i = 0; i < 18; i++) {
+      var p = document.createElement("span");
+      p.className = "confetti";
+      if (i % 3 === 0) { p.textContent = bits[i % bits.length]; p.style.fontSize = 14 + Math.random() * 10 + "px"; }
+      else { p.style.background = colors[i % colors.length]; p.style.width = p.style.height = 6 + Math.random() * 6 + "px"; if (i % 2) p.style.borderRadius = "50%"; }
+      p.style.left = x + "px"; p.style.top = y + "px";
+      document.body.appendChild(p);
+      var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+      var anim = p.animate([
+        { transform: "translate(-50%,-50%) rotate(0deg)", opacity: 1 },
+        { transform: "translate(-50%,-50%) translate(" + Math.cos(a) * d + "px," + (Math.sin(a) * d - 40) + "px) rotate(" + (Math.random() * 540 - 270) + "deg)", opacity: 1, offset: 0.7 },
+        { transform: "translate(-50%,-50%) translate(" + Math.cos(a) * d * 1.1 + "px," + (Math.sin(a) * d + 60) + "px) rotate(" + (Math.random() * 720) + "deg)", opacity: 0 }
+      ], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" });
+      anim.onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".btn, .chip, .sticker, .pill, .skill, .to-top, .nav__search, .vibe");
+    if (t) burst(e.clientX, e.clientY);
+  });
+
+  // 5. Tiny bike cursor trailing chai sparkles (mouse / trackpad only)
+  if (matchMedia("(pointer: fine)").matches) {
+    var bike = document.createElement("div");
+    bike.className = "bike-cursor"; bike.setAttribute("aria-hidden", "true"); bike.textContent = "🏍️";
+    document.body.appendChild(bike);
+    var mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my, lastSpark = 0, flip = 1;
+    addEventListener("mousemove", function (e) {
+      if (e.clientX < mx - 1) flip = -1; else if (e.clientX > mx + 1) flip = 1;
+      mx = e.clientX; my = e.clientY;
+      var now = performance.now();
+      if (now - lastSpark > 70) {
+        lastSpark = now;
+        var s = document.createElement("span");
+        s.className = "spark"; s.textContent = Math.random() < 0.3 ? "☕" : (Math.random() < 0.5 ? "✦" : "·");
+        s.style.left = bx + "px"; s.style.top = by + 10 + "px";
+        s.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(s);
+        s.animate([{ opacity: 1, transform: "translate(-50%,-50%) scale(1)" }, { opacity: 0, transform: "translate(-50%," + (10 + Math.random() * 20) + "px) scale(.3) rotate(90deg)" }], { duration: 700, easing: "ease-out" }).onfinish = function () { s.remove(); };
+      }
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { bike.style.opacity = 0; });
+    document.addEventListener("mouseenter", function () { bike.style.opacity = 1; });
+    (function loop() {
+      bx += (mx - 26 - bx) * 0.14; by += (my + 22 - by) * 0.14;
+      bike.style.transform = "translate(" + bx.toFixed(1) + "px," + by.toFixed(1) + "px) scaleX(" + -flip + ")";
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener("mouseover", function (e) {
+      bike.classList.toggle("vroom", !!e.target.closest("a, button, .card"));
+    });
+  }
+})();

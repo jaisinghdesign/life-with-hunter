@@ -669,3 +669,50 @@ body::before {
 .tl p { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
 @media (max-width: 1100px) { .timeline { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .timeline { grid-template-columns: 1fr; } }
+
+/* real Instagram posts (official embeds) */
+.ig-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.ig-post { border: 2px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--white); box-shadow: 8px 8px 0 var(--pink); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.ig-post:nth-child(3n+2) { box-shadow: 8px 8px 0 var(--lime); transform: rotate(1deg); }
+.ig-post:nth-child(3n) { box-shadow: 8px 8px 0 var(--blue); transform: rotate(-1deg); }
+.ig-post:hover { transform: translateY(-6px) rotate(0); }
+.ig-post .instagram-media, .ig-post iframe { margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: 100% !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.ig-post blockquote.instagram-media { padding: 40px 24px; font: 500 14px var(--f-ui); text-align: center; }
+@media (max-width: 1000px) { .ig-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ig-feed { grid-template-columns: 1fr; } .ig-post { transform: none !important; } }
+
+/* =====================================================================
+   v5 — funky motion layer (only when JS adds .fx and motion is allowed)
+   ===================================================================== */
+/* bouncy words */
+.fx .words .w { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(8deg) scale(.7); }
+.fx .words.on .w { animation: wordpop .75s cubic-bezier(.2,1.6,.4,1) forwards; animation-delay: calc(var(--i) * 55ms); }
+@keyframes wordpop { to { opacity: 1; transform: none; } }
+.fx .words .w:hover { animation: jelly .6s; display: inline-block; color: var(--pink); }
+.fx .display-xxl em.scribble .w { position: relative; }
+
+/* flip-in cards */
+.fx .cards, .fx .timeline, .fx .hobbies, .fx .ig-feed, .fx .notes, .fx .favs, .fx .story-list, .fx .stats { perspective: 1100px; }
+.fx .flip-in { opacity: 0; rotate: x 38deg; translate: 0 50px; transform-origin: 50% 100%; transition: opacity .6s ease var(--d, 0ms), rotate .9s cubic-bezier(.2,1.5,.4,1) var(--d, 0ms), translate .9s cubic-bezier(.2,1.5,.4,1) var(--d, 0ms); }
+.fx .flip-in.on { opacity: 1; rotate: x 0deg; translate: 0 0; }
+
+/* jelly hovers */
+@keyframes jelly { 0% { scale: 1 1; } 30% { scale: 1.18 .82; } 45% { scale: .86 1.12; } 60% { scale: 1.08 .94; } 75% { scale: .97 1.03; } 100% { scale: 1 1; } }
+.fx .btn:hover, .fx .pill:hover, .fx .skill:hover, .fx .chip:hover, .fx .vibe:hover, .fx .nav__search:hover, .fx .to-top:hover, .fx .tl__when:hover { animation: jelly .7s; }
+.fx .pill, .fx .vibe { cursor: pointer; }
+
+/* tapes skew with scroll speed */
+.fx .tape { transform: skewY(var(--sk, 0deg)); transition: transform .25s ease-out; }
+
+/* confetti, bike cursor, sparkles */
+.confetti { position: fixed; z-index: 9999; pointer-events: none; line-height: 1; }
+.bike-cursor { position: fixed; left: 0; top: 0; z-index: 9998; pointer-events: none; font-size: 26px; line-height: 1; filter: drop-shadow(2px 2px 0 var(--ink)); transition: opacity .3s, font-size .2s; will-change: transform; }
+.bike-cursor.vroom { font-size: 34px; }
+.spark { position: fixed; z-index: 9997; pointer-events: none; font: 700 14px/1 var(--f-ui); }
+
+/* extra idle wiggles */
+.fx .pill { animation: tilt 3.6s ease-in-out infinite; }
+.fx .pill:nth-of-type(odd) { animation-delay: -1.8s; }
+@keyframes tilt { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+.fx .stats b { display: inline-block; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
+.fx .stats > div:hover b { transform: scale(1.12) rotate(-3deg); }
