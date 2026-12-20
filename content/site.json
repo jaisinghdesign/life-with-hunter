@@ -138,6 +138,99 @@
         "text": "Curated weekend routes and community rides for riders who want a little less chaos."
       }
     ],
-    "email": ""
+    "email": "",
+    "quick_facts": [
+      {
+        "label": "Name",
+        "value": "[Her name]"
+      },
+      {
+        "label": "Based in",
+        "value": "Pune, India"
+      },
+      {
+        "label": "Day job",
+        "value": "[Day job — e.g. product designer]"
+      },
+      {
+        "label": "Riding since",
+        "value": "[Year]"
+      },
+      {
+        "label": "Chai or coffee",
+        "value": "Chai. Is that even a question?"
+      },
+      {
+        "label": "Languages",
+        "value": "[English, Hindi, Marathi…]"
+      }
+    ],
+    "job": "[Write a few lines about the day job here — what she does, where, and how riding fits around it. The lanyard-and-helmet office commute is where this whole story started.]",
+    "hobbies": [
+      {
+        "title": "Riding, obviously",
+        "text": "Weekend ghats, monsoon group rides and the occasional 4-day coastal run."
+      },
+      {
+        "title": "Writing",
+        "text": "Long captions that became a blog. Journals, notes app essays, the odd poem written at a chai stop."
+      },
+      {
+        "title": "Photography",
+        "text": "Helmet-cam POVs, golden-hour roadside shots and far too many photos of Hunter."
+      },
+      {
+        "title": "[Another hobby]",
+        "text": "[Replace with a hobby — music, cooking, books, fitness, art…]"
+      }
+    ],
+    "day": [
+      {
+        "time": "6:00",
+        "text": "Alarm. Snooze. Second alarm. Actually up."
+      },
+      {
+        "time": "8:30",
+        "text": "Lanyard on, helmet on, Pune traffic on."
+      },
+      {
+        "time": "9:30",
+        "text": "[Day job things — replace this line]"
+      },
+      {
+        "time": "18:30",
+        "text": "The long way home. Always the long way home."
+      },
+      {
+        "time": "21:00",
+        "text": "Chai, editing photos, writing the next story."
+      }
+    ],
+    "favourites": [
+      {
+        "label": "Road",
+        "value": "Tamhini Ghat in July"
+      },
+      {
+        "label": "Chai stop",
+        "value": "[Name of a favourite tapri]"
+      },
+      {
+        "label": "Riding song",
+        "value": "[Song — Artist]"
+      },
+      {
+        "label": "Food after a ride",
+        "value": "Misal pav. Non-negotiable."
+      },
+      {
+        "label": "Season",
+        "value": "Monsoon, fog and all"
+      },
+      {
+        "label": "Dream ride",
+        "value": "[e.g. Manali → Leh]"
+      }
+    ]
   }
 }

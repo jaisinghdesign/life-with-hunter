@@ -526,3 +526,42 @@ body::before {
   font: 600 20px var(--f-ui); cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s;
 }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* animated logo — always riding */
+.logo__mark { animation: sway 4s ease-in-out infinite; transform-origin: 50% 60%; }
+.logo:hover .logo__mark { animation-duration: 1.2s; transform: none; }
+@keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.m-dash { animation: road 0.9s linear infinite; }
+@keyframes road { to { stroke-dashoffset: -8.6; } }
+.m-glint { animation: glint 2.6s ease-in-out infinite; }
+@keyframes glint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.m-tail { animation: tail 1.6s steps(1) infinite; }
+@keyframes tail { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .25; } }
+.m-road { animation: roadwiggle 3s ease-in-out infinite; transform-origin: 32px 32px; transform-box: view-box; }
+@keyframes roadwiggle { 0%, 100% { transform: translateX(-0.6px); } 50% { transform: translateX(0.6px); } }
+@media (prefers-reduced-motion: reduce) { .logo__mark, .m-dash, .m-glint, .m-tail, .m-road { animation: none; } }
+
+/* about: get to know me */
+.facts-card { margin-top: 24px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 24px; box-shadow: 8px 8px 0 var(--lime); transform: rotate(-1deg); }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--sand); }
+.facts > div:last-child { border-bottom: 0; }
+.facts dt { font: 500 12px/1.5 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; text-align: right; }
+.hobbies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.hobby { background: var(--white); border: 1.5px solid var(--ink); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 6px 6px 0 var(--ink); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.hobby:nth-child(odd) { transform: rotate(-1.2deg); } .hobby:nth-child(even) { transform: rotate(1deg); }
+.hobby:hover { transform: rotate(0) translateY(-6px); }
+.hobby:nth-child(2) { background: var(--lilac); } .hobby:nth-child(4) { background: var(--lime); }
+.hobby b { font: italic 400 40px/1 var(--f-display); color: var(--rust); }
+.hobby h3 { font: 400 28px/1.1 var(--f-display); }
+.hobby p { color: var(--ink-soft); font-size: 15px; }
+.day-wrap { display: grid; grid-template-columns: 400px 1fr; gap: 80px; }
+.day { list-style: none; margin: 0; padding: 0; border-left: 2px dashed var(--ink); }
+.day li { position: relative; display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 20px 0 20px 32px; font: 400 26px/1.25 var(--f-display); }
+.day li::before { content: ""; position: absolute; left: -9px; top: 28px; width: 16px; height: 16px; border-radius: 50%; background: var(--marigold); border: 2px solid var(--ink); }
+.day__time { font: 500 14px/2.2 var(--f-mono); letter-spacing: .08em; color: var(--rust); }
+.favs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1.5px solid var(--ink); }
+.fav { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--sand); display: flex; flex-direction: column; gap: 10px; }
+.fav b { font: 400 clamp(24px, 2.4vw, 34px)/1.15 var(--f-display); }
+@media (max-width: 1100px) { .hobbies { grid-template-columns: 1fr 1fr; } .day-wrap { grid-template-columns: 1fr; gap: 40px; } .favs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .hobbies, .favs { grid-template-columns: 1fr; } .day li { grid-template-columns: 1fr; gap: 4px; font-size: 22px; } }

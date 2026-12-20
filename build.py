@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "4"
+ASSET_VERSION = "6"
 
 
 def esc(s):
@@ -206,12 +206,12 @@ def slugify(s):
 MARK_INNER = (
     '<circle cx="32" cy="32" r="29.5" stroke="currentColor" stroke-width="3"/>'
     '<circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width="1" stroke-dasharray="1.4 3.1"/>'
-    '<path d="M13.6 24.5 A19.5 19.5 0 0 1 24 13.8" stroke="#F2A93B" stroke-width="2.2" stroke-linecap="round"/>'
+    '<path class="m-glint" d="M13.6 24.5 A19.5 19.5 0 0 1 24 13.8" stroke="#F2A93B" stroke-width="2.2" stroke-linecap="round"/>'
     '<path d="M21.2 46.5 L26.6 17.5 L32 17.5 L26.6 46.5 Z M36.8 46.5 L42.2 17.5 L47.6 17.5 L42.2 46.5 Z" fill="currentColor"/>'
     '<path d="M23.4 17.5 H34.6 M39 17.5 H50.2 M18 46.5 H29.4 M33.6 46.5 H45" stroke="currentColor" stroke-width="1.6"/>'
-    '<path d="M13.5 37 C 21 27.5, 28.5 41, 35.5 33 S 46.5 26.5, 51 29" stroke="#F2A93B" stroke-width="4.6" stroke-linecap="round"/>'
-    '<path d="M14.2 36.4 C 21.2 27.6, 28.5 40.4, 35.5 32.4 S 46.5 26, 50.5 28.4" stroke="#17130F" stroke-width="0.9" stroke-dasharray="2 2.3" stroke-opacity="0.6"/>'
-    '<circle cx="48.5" cy="43.5" r="2.5" fill="#D9541E"/>'
+    '<path class="m-road" d="M13.5 37 C 21 27.5, 28.5 41, 35.5 33 S 46.5 26.5, 51 29" stroke="#F2A93B" stroke-width="4.6" stroke-linecap="round"/>'
+    '<path class="m-dash" d="M14.2 36.4 C 21.2 27.6, 28.5 40.4, 35.5 32.4 S 46.5 26, 50.5 28.4" stroke="#17130F" stroke-width="0.9" stroke-dasharray="2 2.3" stroke-opacity="0.6"/>'
+    '<circle class="m-tail" cx="48.5" cy="43.5" r="2.5" fill="#D9541E"/>'
 )
 
 
@@ -229,7 +229,7 @@ def stamp():
 </svg>""" % MARK_INNER
 
 
-NAV = [("Stories", "/stories/"), ("Routes", "/#routes"), ("Field notes", "/#notes"), ("About", "/about/")]
+NAV = [("Stories", "/stories/"), ("Routes", "/#routes"), ("Field notes", "/#notes"), ("About me", "/about/")]
 SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
 
 
@@ -731,6 +731,10 @@ def page_about(settings):
     paras = "".join("<p>%s</p>" % esc(p) for p in about.get("story", []))
     beliefs = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(b.get("belief")), esc(b.get("detail"))) for b in about.get("beliefs", []))
     spec = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("bike", []))
+    facts = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("quick_facts", []))
+    hobbies = "".join('<div class="hobby"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(h.get("title")), esc(h.get("text"))) for i, h in enumerate(about.get("hobbies", [])))
+    day = "".join('<li><span class="day__time">%s</span><span>%s</span></li>' % (esc(x.get("time")), esc(x.get("text"))) for x in about.get("day", []))
+    favs = "".join('<div class="fav"><span class="label">%s</span><b>%s</b></div>' % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("favourites", []))
     offers = "".join('<div class="offer"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(o.get("title")), esc(o.get("text"))) for i, o in enumerate(about.get("offers", [])))
     email = about.get("email", "")
     contact = '<a class="btn" href="mailto:%s">Say hello</a>' % esc(email) if email else '<a class="btn" href="%s" rel="noopener">Say hello</a>' % INSTAGRAM
@@ -753,9 +757,31 @@ def page_about(settings):
     <div class="prose">{paras}</div>
   </div>
 </section>
+<section class="wrap" id="me">
+  <div class="split" style="padding-block:112px">
+    <div style="display:flex;flex-direction:column;gap:12px"><span class="label rust">02 — Quick facts</span><h2 class="display-l">The <em>need-to-know</em></h2><aside class="facts-card"><dl class="facts">{facts}</dl></aside></div>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <span class="label rust">03 — The day job</span>
+      <h2 class="display-l">Nine to six, <em>then the long way home</em></h2>
+      <div class="prose"><p>{job}</p></div>
+    </div>
+  </div>
+</section>
 <section class="section section--deep">
   <div class="wrap">
-    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"><span class="label rust">02 — The manifesto</span><h2 class="display-xl">Things I believe, <em>on and off the bike</em></h2></div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"><span class="label rust">04 — Off the bike</span><h2 class="display-xl">Things I do when I’m <em>not riding</em></h2></div>
+    <div class="hobbies">{hobbies}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap day-wrap">
+    <div style="display:flex;flex-direction:column;gap:12px"><span class="label rust">05 — A day in my life</span><h2 class="display-xl">Weekdays, <em>roughly</em></h2><p class="hand">(weekends are a different story)</p></div>
+    <ol class="day">{day}</ol>
+  </div>
+</section>
+<section class="section section--deep">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"><span class="label rust">06 — The manifesto</span><h2 class="display-xl">Things I believe, <em>on and off the bike</em></h2></div>
     <ol class="beliefs">{beliefs}</ol>
   </div>
 </section>
@@ -763,24 +789,31 @@ def page_about(settings):
   <div class="wrap meet">
     <img src="/img/hero-ghats.jpg" alt="The motorcycle on a ghat road at sunset" loading="lazy">
     <div class="meet__copy">
-      <span class="label marigold">03 — Meet Hunter</span>
+      <span class="label marigold">07 — Meet Hunter</span>
       <h2 class="display-xl">The <em>other half</em> of this blog</h2>
       <dl class="spec">{spec}</dl>
     </div>
   </div>
 </section>
-<section class="section" id="work">
+<section class="section">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"><span class="label rust">08 — Favourite things</span><h2 class="display-xl">A few of my <em>favourite things</em></h2></div>
+    <div class="favs">{favs}</div>
+  </div>
+</section>
+<section class="section section--deep" id="work">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="label rust">04 — Work with me</span><h2 class="display-xl">Brands, tourism boards &amp; <em>fellow riders</em></h2></div>
+      <div><span class="label rust">09 — Work with me</span><h2 class="display-xl">Brands, tourism boards &amp; <em>fellow riders</em></h2></div>
       {contact}
     </div>
     <div class="offers">{offers}</div>
     <p class="label">PR &amp; collabs: {email_txt}or slide into the DMs <a href="{ig}" rel="noopener">@whatever.sassy</a></p>
   </div>
 </section>""".format(intro=esc(about.get("intro", "")), paras=paras, beliefs=beliefs, spec=spec, offers=offers, contact=contact,
-                     email_txt=(esc(email) + " · ") if email else "", ig=INSTAGRAM)
-    return layout("About", body, settings, active="About", description=about.get("intro", ""), image="/img/portrait.jpg", path="/about/")
+                     email_txt=(esc(email) + " · ") if email else "", ig=INSTAGRAM,
+                     facts=facts, job=esc(about.get("job", "")), hobbies=hobbies, day=day, favs=favs)
+    return layout("About", body, settings, active="About me", description=about.get("intro", ""), image="/img/portrait.jpg", path="/about/")
 
 
 def page_simple(title, kicker, heading, text, settings):

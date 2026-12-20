@@ -117,6 +117,31 @@ collections:
             fields:
               - { label: Intro, name: intro, widget: text }
               - { label: Story paragraphs, name: story, widget: list, field: { label: Paragraph, name: p, widget: text } }
+              - label: Quick facts
+                name: quick_facts
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Value, name: value, widget: string }
+              - { label: About the day job, name: job, widget: text }
+              - label: Hobbies (off the bike)
+                name: hobbies
+                widget: list
+                fields:
+                  - { label: Hobby, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+              - label: A day in my life
+                name: day
+                widget: list
+                fields:
+                  - { label: Time, name: time, widget: string }
+                  - { label: What happens, name: text, widget: string }
+              - label: Favourite things
+                name: favourites
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Value, name: value, widget: string }
               - label: Beliefs
                 name: beliefs
                 widget: list
