@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "11"
+ASSET_VERSION = "13"
 
 
 def esc(s):
@@ -252,7 +252,8 @@ def layout(title, body, settings, active="", description="", image="", path="/",
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D8F25C">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -266,7 +267,6 @@ def layout(title, body, settings, active="", description="", image="", path="/",
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
-<meta name="theme-color" content="#17130F">
 <link rel="alternate" type="application/rss+xml" title="{site}" href="/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

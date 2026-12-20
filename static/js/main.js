@@ -7,10 +7,11 @@
     toggle.addEventListener("click", function () {
       var open = links.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Close" : "Menu";
+      toggle.textContent = open ? "Close ✕" : "Menu";
+      document.body.classList.toggle("menu-open", open);
     });
     links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "Menu"; }
+      if (e.target.closest("a")) { document.body.classList.remove("menu-open"); links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "Menu"; }
     });
   }
 
@@ -156,11 +157,18 @@
 
   // 3. Cards flip & tilt in as you scroll
   var flips = document.querySelectorAll(".card, .tl, .hobby, .ig-post, .note, .offer, .fav, .pn, .stats > div, .story-list li");
+  var phone = matchMedia("(max-width: 640px)").matches;
+  flips = Array.prototype.filter.call(flips, function (el) { return !(phone && el.closest(".ig-feed, .hobbies, .timeline")); });
   flips.forEach(function (el, n) { el.classList.add("flip-in"); el.style.setProperty("--d", (n % 3) * 90 + "ms"); });
 
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var t = e.target; t.classList.add("on"); io.unobserve(t);
+          setTimeout(function () { t.classList.add("done"); }, 2500); // safety net: never leave words hidden
+        }
+      });
     }, { rootMargin: "0px 0px -10% 0px" });
     heads.forEach(function (h) { io.observe(h); });
     flips.forEach(function (f) { io.observe(f); });
@@ -245,4 +253,16 @@
       bike.classList.toggle("vroom", !!e.target.closest("a, button, .card"));
     });
   }
+})();
+
+// Phones: swipe hints above horizontal carousels
+(function () {
+  if (!window.matchMedia("(max-width: 640px)").matches) return;
+  document.querySelectorAll(".ig-feed, .hobbies, .timeline").forEach(function (el) {
+    var h = document.createElement("p");
+    h.className = "swipe-hint hand";
+    h.setAttribute("aria-hidden", "true");
+    h.textContent = "swipe →";
+    el.parentNode.insertBefore(h, el);
+  });
 })();
