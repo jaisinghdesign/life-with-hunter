@@ -142,7 +142,7 @@
     "quick_facts": [
       {
         "label": "Name",
-        "value": "[Her name]"
+        "value": "Sakshi Mogal"
       },
       {
         "label": "Based in",
@@ -150,38 +150,42 @@
       },
       {
         "label": "Day job",
-        "value": "[Day job — e.g. product designer]"
+        "value": "Data Analyst @ Credibl"
       },
       {
-        "label": "Riding since",
-        "value": "[Year]"
+        "label": "Studied at",
+        "value": "Savitribai Phule Pune University"
+      },
+      {
+        "label": "Superpower",
+        "value": "Turning messy data into smart decisions"
       },
       {
         "label": "Chai or coffee",
         "value": "Chai. Is that even a question?"
       },
       {
-        "label": "Languages",
-        "value": "[English, Hindi, Marathi…]"
+        "label": "Riding since",
+        "value": "[Year]"
       }
     ],
-    "job": "[Write a few lines about the day job here — what she does, where, and how riding fits around it. The lanyard-and-helmet office commute is where this whole story started.]",
+    "job": "By day I’m a Data Analyst at Credibl — the person who takes raw, messy data and turns it into dashboards, trends and decisions people can actually use. SQL, Python, Power BI, Tableau, Excel: that’s the toolkit. Data cleaning is weirdly therapeutic, and storytelling is the best part — which, honestly, is the same thing I do here, just with ghats instead of KPIs. Weekdays are for queries; weekends are for the long way home.",
     "hobbies": [
       {
         "title": "Riding, obviously",
-        "text": "Weekend ghats, monsoon group rides and the occasional 4-day coastal run."
+        "text": "Weekend ghats, monsoon group rides and the occasional four-day coastal run on Hunter."
       },
       {
         "title": "Writing",
-        "text": "Long captions that became a blog. Journals, notes app essays, the odd poem written at a chai stop."
+        "text": "Long captions that became a blog. Notes-app essays, chai-stop poetry and the odd love letter to a road."
       },
       {
         "title": "Photography",
         "text": "Helmet-cam POVs, golden-hour roadside shots and far too many photos of Hunter."
       },
       {
-        "title": "[Another hobby]",
-        "text": "[Replace with a hobby — music, cooking, books, fitness, art…]"
+        "title": "Data, for fun",
+        "text": "Yes, really. Odometer logs, fuel spreadsheets and a chai-stop dashboard nobody asked for."
       }
     ],
     "day": [
@@ -195,7 +199,11 @@
       },
       {
         "time": "9:30",
-        "text": "[Day job things — replace this line]"
+        "text": "SQL queries, Power BI dashboards and ‘can you pull this number real quick?’ at Credibl."
+      },
+      {
+        "time": "13:30",
+        "text": "Lunch, plus checking the weather for the weekend ride. Again."
       },
       {
         "time": "18:30",

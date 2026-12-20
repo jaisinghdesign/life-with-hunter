@@ -624,7 +624,7 @@ def page_story(s, stories, settings):
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": s.get("title"), "description": s.get("excerpt", ""),
         "image": base + s.get("image", ""), "datePublished": s["date_obj"].isoformat(),
-        "author": {"@type": "Person", "name": "whatever.sassy", "url": INSTAGRAM},
+        "author": {"@type": "Person", "name": "Sakshi Mogal", "alternateName": "whatever.sassy", "url": INSTAGRAM},
         "publisher": {"@type": "Organization", "name": SITE_NAME},
         "mainEntityOfPage": base + story_url(s),
     }
@@ -652,7 +652,7 @@ def page_story(s, stories, settings):
     <div class="chips" style="margin:0">{tags}</div>
     <div class="author">
       <img src="/img/portrait.jpg" alt="">
-      <div><span class="label rust">Written by</span><h3>the girl on the Hunter</h3><p class="muted">Pune-based rider and writer. Collects ghats, chai stops and unsolicited advice from petrol pump uncles.</p></div>
+      <div><span class="label rust">Written by</span><h3>Sakshi Mogal</h3><p class="muted">Data analyst by day, rider and writer by weekend. Pune-based. Collects ghats, chai stops and unsolicited advice from petrol pump uncles.</p></div>
       <a class="btn" href="{ig}" rel="noopener">Follow</a>
     </div>
     {pn}
