@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "6"
+ASSET_VERSION = "7"
 
 
 def esc(s):
@@ -393,6 +393,7 @@ def page_home(stories, notes, settings):
     feat_html = ""
     if featured:
         feat_html = """<a class="feature reveal" href="{url}">
+  <span class="hot">🔥 must read</span>
   <div class="zoom"><img src="{img}" alt="" loading="lazy"></div>
   {meta}
   <h2 class="display-l">{title}</h2>
@@ -450,8 +451,8 @@ def page_home(stories, notes, settings):
     body = """
 <div class="wrap hero">
   <div class="hero__copy">
-    <span class="label rust">{kicker}</span>
-    <h1 class="display-xxl">Romanticising life, <em>one kilometre</em> at a time.</h1>
+    <span class="vibe"><i></i>{kicker}</span>
+    <h1 class="display-xxl">Romanticising life, <em class="scribble">one kilometre<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M8 52 C 60 74, 210 78, 290 46 C 300 30, 250 8, 160 8 C 70 8, 10 22, 14 44"/></svg></em> at a time.</h1>
     <span class="hand">*on a delusion premium subscription</span>
     <p class="lede">{lede}</p>
     <div class="hero__ctas">
@@ -463,14 +464,21 @@ def page_home(stories, notes, settings):
     <img src="/img/hero-ghats.jpg" alt="A rider beside a black motorcycle on a ghat road at golden hour" fetchpriority="high">
     {ride_card}
     <div class="sticker" aria-hidden="true">350cc of pure delusion</div>
+    <span class="emoji e1" aria-hidden="true">🏍️</span><span class="emoji e2" aria-hidden="true">☕</span><span class="emoji e3" aria-hidden="true">✨</span><span class="emoji e4" aria-hidden="true">🫶</span>
+    <span class="tag-sticker" aria-hidden="true">main character<br>energy</span>
   </div>
 </div>
 
 <div class="wrap"><div class="stats">{stats}</div></div>
 
+<div class="tape" aria-hidden="true">
+  <div class="tape__band tape__band--lime"><div class="tape__track"><span>no thoughts just ghats ✺ chai &gt; everything ✺ helmet hair don’t care ✺ main character energy ✺ </span><span>no thoughts just ghats ✺ chai &gt; everything ✺ helmet hair don’t care ✺ main character energy ✺ </span></div></div>
+  <div class="tape__band tape__band--pink"><div class="tape__track tape__track--rev"><span>✿ delusion premium subscription ✿ girls who ride ✿ 350cc of vibes ✿ fog is a mood ✿ </span><span>✿ delusion premium subscription ✿ girls who ride ✿ 350cc of vibes ✿ fog is a mood ✿ </span></div></div>
+</div>
+
 <section class="wrap" id="stories" style="padding-top:128px">
   <div class="section-head">
-    <div><span class="label rust">01 — Stories</span><h2 class="display-xl">Latest from the <em>saddle</em></h2></div>
+    <div><span class="pill pill--pink">01 · Stories ✍️</span><h2 class="display-xl">Latest from the <em>saddle</em></h2></div>
     <a class="link" href="/stories/">All stories →</a>
   </div>
   <div class="feature-row">
@@ -483,7 +491,7 @@ def page_home(stories, notes, settings):
 <section class="section section--deep" id="notes">
   <div class="wrap">
     <div class="section-head"><div class="head-note">
-      <div style="display:flex;flex-direction:column;gap:12px"><span class="label rust">02 — Field notes</span><h2 class="display-xl">Small thoughts, big <em>helmet hair</em></h2></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><span class="pill pill--lime">02 · Field notes 📝</span><h2 class="display-xl">Small thoughts, big <em>helmet hair</em></h2></div>
       <span class="hand">(the stuff too short for a story)</span>
     </div></div>
     <div class="notes">{notes}</div>
@@ -494,7 +502,7 @@ def page_home(stories, notes, settings):
   <div class="wrap routes">
     <div class="routes__copy">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <span class="label rust">03 — Routes</span>
+        <span class="pill pill--blue">03 · Routes 🗺️</span>
         <h2 class="display-xl">Ride the <em>map</em></h2>
         <p class="muted" style="max-width:32em">Tried, tested and slightly romanticised weekend routes out of Pune. Distances one way, chai stops not included.</p>
       </div>
