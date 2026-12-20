@@ -3,7 +3,7 @@
 # with the GitHub repository that holds this site.
 backend:
   name: github
-  repo: OWNER/REPO
+  repo: jaisinghdesign/life-with-hunter
   branch: main
   commit_messages:
     create: "New {{collection}}: {{slug}}"
