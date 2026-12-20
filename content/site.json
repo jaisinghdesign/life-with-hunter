@@ -1,7 +1,7 @@
 {
   "tagline": "Romanticising life, one kilometre at a time",
   "description": "A travel journal from the saddle of a Hunter 350. Ghat roads, monsoon fog, chai stops and the very serious business of having fun on two wheels — from Pune.",
-  "site_url": "",
+  "site_url": "https://life-with-hunter.netlify.app",
   "hero_kicker": "Issue Nº 27 — Winter 2026 · a travel journal",
   "hero_lede": "Hi, I’m the girl on the Hunter 350. I write about ghat roads, monsoon fog, petrol-pump conversations and the very serious business of having fun on two wheels — from Pune, mostly with chai.",
   "ticker": [
@@ -12,17 +12,54 @@
     "Chai count this month: 41 ✺"
   ],
   "stats": [
-    { "number": "12,480", "label": "km on the odo" },
-    { "number": "38", "label": "ghats climbed" },
-    { "number": "214", "label": "chai stops, reviewed" },
-    { "number": "1", "label": "helmet, many opinions" }
+    {
+      "number": "12,480",
+      "label": "km on the odo"
+    },
+    {
+      "number": "38",
+      "label": "ghats climbed"
+    },
+    {
+      "number": "214",
+      "label": "chai stops, reviewed"
+    },
+    {
+      "number": "1",
+      "label": "helmet, many opinions"
+    }
   ],
   "routes": [
-    { "name": "Pune → Tamhini → Kolad", "distance": "112 km", "season": "Jun – Sep", "twistiness": 2 },
-    { "name": "Pune → Malshej Ghat", "distance": "128 km", "season": "Jul – Sep", "twistiness": 2 },
-    { "name": "Pune → Varandha → Diveagar", "distance": "180 km", "season": "Oct – Feb", "twistiness": 3 },
-    { "name": "Pune → Lavasa loop", "distance": "68 km", "season": "All year", "twistiness": 1 },
-    { "name": "Pune → Mahabaleshwar", "distance": "120 km", "season": "Oct – May", "twistiness": 2 }
+    {
+      "name": "Pune → Tamhini → Kolad",
+      "distance": "112 km",
+      "season": "Jun – Sep",
+      "twistiness": 2
+    },
+    {
+      "name": "Pune → Malshej Ghat",
+      "distance": "128 km",
+      "season": "Jul – Sep",
+      "twistiness": 2
+    },
+    {
+      "name": "Pune → Varandha → Diveagar",
+      "distance": "180 km",
+      "season": "Oct – Feb",
+      "twistiness": 3
+    },
+    {
+      "name": "Pune → Lavasa loop",
+      "distance": "68 km",
+      "season": "All year",
+      "twistiness": 1
+    },
+    {
+      "name": "Pune → Mahabaleshwar",
+      "distance": "120 km",
+      "season": "Oct – May",
+      "twistiness": 2
+    }
   ],
   "instagram_images": [
     "/img/hero-ghats.jpg",
@@ -40,24 +77,66 @@
       "I romanticise everything. The potholes, the fog, the 6am alarms. It’s a premium subscription to delusion and honestly? Best money I’ve never spent."
     ],
     "beliefs": [
-      { "belief": "Every ride deserves a chai stop.", "detail": "Minimum one. Maximum: until the tapri closes." },
-      { "belief": "Fog is just the road being mysterious.", "detail": "Slow down and let it tell you a story." },
-      { "belief": "Wear the helmet. Always.", "detail": "Yes, even for the 2 km ride to the bakery." },
-      { "belief": "Romanticise everything.", "detail": "The traffic, the potholes, the petrol pump uncles." },
-      { "belief": "The bike doesn’t care who’s riding it.", "detail": "Neither should anyone else." }
+      {
+        "belief": "Every ride deserves a chai stop.",
+        "detail": "Minimum one. Maximum: until the tapri closes."
+      },
+      {
+        "belief": "Fog is just the road being mysterious.",
+        "detail": "Slow down and let it tell you a story."
+      },
+      {
+        "belief": "Wear the helmet. Always.",
+        "detail": "Yes, even for the 2 km ride to the bakery."
+      },
+      {
+        "belief": "Romanticise everything.",
+        "detail": "The traffic, the potholes, the petrol pump uncles."
+      },
+      {
+        "belief": "The bike doesn’t care who’s riding it.",
+        "detail": "Neither should anyone else."
+      }
     ],
     "bike": [
-      { "label": "Model", "value": "Hunter 350" },
-      { "label": "Engine", "value": "349cc single — thumps like a heartbeat" },
-      { "label": "Colour", "value": "Black. Obviously." },
-      { "label": "Odometer", "value": "12,480 km and counting" },
-      { "label": "Personality", "value": "Dramatic in traffic, poetic in ghats" },
-      { "label": "Favourite snack", "value": "Premium petrol, ₹500 at a time" }
+      {
+        "label": "Model",
+        "value": "Hunter 350"
+      },
+      {
+        "label": "Engine",
+        "value": "349cc single — thumps like a heartbeat"
+      },
+      {
+        "label": "Colour",
+        "value": "Black. Obviously."
+      },
+      {
+        "label": "Odometer",
+        "value": "12,480 km and counting"
+      },
+      {
+        "label": "Personality",
+        "value": "Dramatic in traffic, poetic in ghats"
+      },
+      {
+        "label": "Favourite snack",
+        "value": "Premium petrol, ₹500 at a time"
+      }
     ],
     "offers": [
-      { "title": "Ride stories", "text": "Long-form, honest reviews of routes, stays and gear — written like a friend, not a brochure." },
-      { "title": "Reels & stories", "text": "POV riding content from the saddle: helmet cam, chai breaks and all the petrol-pump banter." },
-      { "title": "Routes & group rides", "text": "Curated weekend routes and community rides for riders who want a little less chaos." }
+      {
+        "title": "Ride stories",
+        "text": "Long-form, honest reviews of routes, stays and gear — written like a friend, not a brochure."
+      },
+      {
+        "title": "Reels & stories",
+        "text": "POV riding content from the saddle: helmet cam, chai breaks and all the petrol-pump banter."
+      },
+      {
+        "title": "Routes & group rides",
+        "text": "Curated weekend routes and community rides for riders who want a little less chaos."
+      }
     ],
     "email": ""
   }

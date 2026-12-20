@@ -19,6 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
+ASSET_VERSION = "4"
 
 
 def esc(s):
@@ -180,6 +181,9 @@ def load_folder(name):
         data["slug"] = data.get("slug") or fn[:-3]
         data["body"] = body
         data["date_obj"] = to_date(data.get("date"))
+        if name == "stories" and not data.get("read_time"):
+            words = len(re.findall(r"\w+", body))
+            data["read_time"] = "%d min read" % max(1, round(words / 220.0))
         items.append(data)
     items.sort(key=lambda x: x["date_obj"], reverse=True)
     return items
@@ -198,10 +202,39 @@ def slugify(s):
 # --------------------------------------------------------------------------
 # Layout
 # --------------------------------------------------------------------------
+# Logo: headlamp ring + italic H with a winding-road crossbar + tail-light dot
+MARK_INNER = (
+    '<circle cx="32" cy="32" r="29.5" stroke="currentColor" stroke-width="3"/>'
+    '<circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width="1" stroke-dasharray="1.4 3.1"/>'
+    '<path d="M13.6 24.5 A19.5 19.5 0 0 1 24 13.8" stroke="#F2A93B" stroke-width="2.2" stroke-linecap="round"/>'
+    '<path d="M21.2 46.5 L26.6 17.5 L32 17.5 L26.6 46.5 Z M36.8 46.5 L42.2 17.5 L47.6 17.5 L42.2 46.5 Z" fill="currentColor"/>'
+    '<path d="M23.4 17.5 H34.6 M39 17.5 H50.2 M18 46.5 H29.4 M33.6 46.5 H45" stroke="currentColor" stroke-width="1.6"/>'
+    '<path d="M13.5 37 C 21 27.5, 28.5 41, 35.5 33 S 46.5 26.5, 51 29" stroke="#F2A93B" stroke-width="4.6" stroke-linecap="round"/>'
+    '<path d="M14.2 36.4 C 21.2 27.6, 28.5 40.4, 35.5 32.4 S 46.5 26, 50.5 28.4" stroke="#17130F" stroke-width="0.9" stroke-dasharray="2 2.3" stroke-opacity="0.6"/>'
+    '<circle cx="48.5" cy="43.5" r="2.5" fill="#D9541E"/>'
+)
+
+
+def mark(cls="logo__mark", size=44):
+    return '<svg class="%s" width="%d" height="%d" viewBox="0 0 64 64" fill="none" aria-hidden="true">%s</svg>' % (cls, size, size, MARK_INNER)
+
+
+def stamp():
+    return """<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+  <defs><path id="stamp-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+  <circle cx="100" cy="100" r="96" fill="#F2A93B"/>
+  <g class="stamp__ring"><text><textPath href="#stamp-ring">LIFE WITH HUNTER ✺ EST. PUNE ✺ 350CC OF DELUSION ✺ </textPath></text></g>
+  <circle cx="100" cy="100" r="46" fill="#F4EEE3" stroke="#17130F" stroke-width="1.5"/>
+  <g transform="translate(64 64) scale(1.125)" style="color:#17130F" fill="none">%s</g>
+</svg>""" % MARK_INNER
+
+
 NAV = [("Stories", "/stories/"), ("Routes", "/#routes"), ("Field notes", "/#notes"), ("About", "/about/")]
+SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
 
 
-def layout(title, body, settings, active="", description=""):
+def layout(title, body, settings, active="", description="", image="", path="/", og_type="website", jsonld=None, body_class=""):
+    base = settings.get("site_url", "").rstrip("/")
     desc = description or settings.get("description", "")
     ticker_items = settings.get("ticker", [])
     spans = "".join(
@@ -212,6 +245,9 @@ def layout(title, body, settings, active="", description=""):
         for label, href in NAV
     )
     full_title = "%s — %s" % (title, SITE_NAME) if title != SITE_NAME else "%s — %s" % (SITE_NAME, settings.get("tagline", ""))
+    img = image or "/img/og-default.jpg"
+    abs_img = base + img if img.startswith("/") else img
+    ld = '<script type="application/ld+json">%s</script>' % json.dumps(jsonld, ensure_ascii=False) if jsonld else ""
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -219,38 +255,55 @@ def layout(title, body, settings, active="", description=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="{site}">
+<meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{img}">
+<meta name="theme-color" content="#17130F">
 <link rel="alternate" type="application/rss+xml" title="{site}" href="/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/styles.css?v=2">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23F2A93B%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 fill=%22%2317130F%22>H</text></svg>">
+<link rel="stylesheet" href="/css/styles.css?v={ver}">
+{ld}
 </head>
-<body>
+<body class="{body_class}">
+<a class="skip" href="#main">Skip to content</a>
 <div class="ticker" aria-label="Ticker"><div class="ticker__track">{spans}{spans_dup}</div></div>
 <header class="nav">
   <div class="wrap nav__inner">
-    <a class="logo" href="/"><b>{site}</b><small>est. Pune · 350cc</small></a>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="logo" href="/" aria-label="{site} home">{mark}<b>{site}</b><small>est. Pune · 350cc</small></a>
     <ul class="nav__links" id="nav-links">{nav}</ul>
-    <a class="btn" href="/#newsletter">Ride along</a>
+    <div class="nav__actions">
+      <a class="nav__search" href="/search/" aria-label="Search stories">{search}</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <a class="btn" href="/#newsletter">Ride along</a>
+    </div>
   </div>
 </header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <div>
+      <div class="footer__intro">
+        {stamp}
         <p class="display-m" style="color:var(--paper)">Still reading? You’d make a great pillion.</p>
         <p>Stories, routes and chai reviews from the saddle of a Hunter 350.</p>
       </div>
       <div class="footer__cols">
-        <ul><li class="label marigold">Read</li><li><a href="/stories/">Stories</a></li><li><a href="/#routes">Routes</a></li><li><a href="/#notes">Field notes</a></li></ul>
-        <ul><li class="label marigold">Ride along</li><li><a href="/#newsletter">Sunday Sidecar</a></li><li><a href="{ig}" rel="noopener">Instagram</a></li><li><a href="/rss.xml">RSS</a></li></ul>
+        <ul><li class="label marigold">Read</li><li><a href="/stories/">All stories</a></li><li><a href="/search/">Search</a></li><li><a href="/#routes">Routes</a></li><li><a href="/#notes">Field notes</a></li></ul>
+        <ul><li class="label marigold">Ride along</li><li><a href="/#newsletter">Sunday Sidecar</a></li><li><a href="{ig}" rel="noopener">Instagram</a></li><li><a href="/rss.xml">RSS feed</a></li></ul>
         <ul><li class="label marigold">Hello</li><li><a href="/about/">About</a></li><li><a href="/about/#work">Work with me</a></li></ul>
       </div>
     </div>
@@ -261,11 +314,13 @@ def layout(title, body, settings, active="", description=""):
     </div>
   </div>
 </footer>
-<script src="/js/main.js" defer></script>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="/js/main.js?v={ver}" defer></script>
 </body>
 </html>
 """.format(title=esc(full_title), desc=esc(desc), site=SITE_NAME, spans=spans, spans_dup=spans.replace("<span", '<span aria-hidden="true"'),
-           nav=nav, ig=INSTAGRAM, year=datetime.date.today().year, body=body)
+           nav=nav, ig=INSTAGRAM, year=datetime.date.today().year, body=body, url=esc(base + path), img=esc(abs_img),
+           og_type=og_type, ld=ld, mark=mark(), search=SEARCH_ICON, stamp=stamp(), ver=ASSET_VERSION, body_class=body_class)
 
 
 # --------------------------------------------------------------------------
@@ -353,7 +408,7 @@ def page_home(stories, notes, settings):
 
     cats = sorted({s.get("category") for s in stories if s.get("category")})
     chips = '<a class="chip" aria-pressed="true" href="/stories/">All</a>' + "".join(
-        '<a class="chip" href="/stories/?c=%s">%s</a>' % (slugify(c), esc(c)) for c in cats)
+        '<a class="chip" href="/category/%s/">%s</a>' % (slugify(c), esc(c)) for c in cats)
 
     more_html = ""
     if more:
@@ -504,7 +559,21 @@ def page_stories(stories, settings):
   <div class="chips" data-chips><span class="label">Browse by mood:</span>{chips}</div>
   <div class="cards" data-cards>{cards}</div>
 </section>""".format(n=len(stories), chips=chips, cards="".join(card(s) for s in stories))
-    return layout("Stories", body, settings, active="Stories", description="All stories from Life with Hunter.")
+    return layout("Stories", body, settings, active="Stories", description="All stories from Life with Hunter.", path="/stories/")
+
+
+def share_bar(s, settings):
+    from urllib.parse import quote
+    url = settings.get("site_url", "").rstrip("/") + story_url(s)
+    t = s.get("title", "")
+    links = [
+        ("WhatsApp", "https://wa.me/?text=%s" % quote(t + " " + url)),
+        ("X", "https://twitter.com/intent/tweet?text=%s&url=%s" % (quote(t), quote(url))),
+        ("Facebook", "https://www.facebook.com/sharer/sharer.php?u=%s" % quote(url)),
+        ("Email", "mailto:?subject=%s&body=%s" % (quote(t), quote(url))),
+    ]
+    a = "".join('<a class="chip" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(h), n) for n, h in links)
+    return '<div class="share" data-share data-url="%s" data-title="%s"><span class="label">Share this ride</span>%s<button class="chip" data-copy>Copy link</button><button class="chip" data-native hidden>Share…</button></div>' % (esc(url), esc(t), a)
 
 
 def page_story(s, stories, settings):
@@ -527,20 +596,39 @@ def page_story(s, stories, settings):
     related += [x for x in stories if x is not s and x not in related]
     related = related[:3]
 
+    idx = stories.index(s)
+    newer = stories[idx - 1] if idx > 0 else None
+    older = stories[idx + 1] if idx + 1 < len(stories) else None
+    pn = '<nav class="prev-next" aria-label="More stories">'
+    pn += ('<a class="pn pn--prev" href="%s"><span class="label">← Older ride</span><b>%s</b></a>' % (story_url(older), esc(older["title"]))) if older else "<span></span>"
+    pn += ('<a class="pn pn--next" href="%s"><span class="label">Newer ride →</span><b>%s</b></a>' % (story_url(newer), esc(newer["title"]))) if newer else "<span></span>"
+    pn += "</nav>"
+
     tags = s.get("tags") or []
-    tag_html = "".join('<a class="chip" href="/stories/?c=%s">%s</a>' % (slugify(t), esc(t)) for t in tags)
+    tag_html = "".join('<a class="chip" href="/tags/%s/">#%s</a>' % (slugify(t), esc(t)) for t in tags)
 
     hero_cap = ""
     if s.get("image_caption") or s.get("image_note"):
         hero_cap = '<figcaption><span class="label">%s</span><span class="hand">%s</span></figcaption>' % (esc(s.get("image_caption", "")), esc(s.get("image_note", "")))
 
+    base = settings.get("site_url", "").rstrip("/")
+    jsonld = {
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": s.get("title"), "description": s.get("excerpt", ""),
+        "image": base + s.get("image", ""), "datePublished": s["date_obj"].isoformat(),
+        "author": {"@type": "Person", "name": "whatever.sassy", "url": INSTAGRAM},
+        "publisher": {"@type": "Organization", "name": SITE_NAME},
+        "mainEntityOfPage": base + story_url(s),
+    }
+
     body = """
+<div class="progress" aria-hidden="true"><span></span></div>
 <article>
   <header class="wrap article-head">
-    <a class="label rust" href="/stories/?c={catslug}" style="text-decoration:none">Stories / {cat}</a>
+    <a class="label rust" href="/category/{catslug}/" style="text-decoration:none">Stories / {cat}</a>
     <h1 class="display-xxl">{title}</h1>
     {deck}
-    <div class="byline"><img src="/img/portrait.jpg" alt=""><div><b>by whatever.sassy</b><span class="label">{date}{rt}</span></div></div>
+    <div class="byline"><img src="/img/portrait.jpg" alt=""><div><b>by whatever.sassy</b><span class="label">{date} · {rt}</span></div></div>
   </header>
   <figure class="wrap article-hero" style="margin-block:0">
     <img src="{img}" alt="{alt}">
@@ -552,12 +640,29 @@ def page_story(s, stories, settings):
     {margin}
   </div>
   <div class="wrap after">
+    {share}
     <div class="chips" style="margin:0">{tags}</div>
     <div class="author">
       <img src="/img/portrait.jpg" alt="">
       <div><span class="label rust">Written by</span><h3>the girl on the Hunter</h3><p class="muted">Pune-based rider and writer. Collects ghats, chai stops and unsolicited advice from petrol pump uncles.</p></div>
       <a class="btn" href="{ig}" rel="noopener">Follow</a>
     </div>
+    {pn}
+    <section class="reply" id="reply">
+      <span class="label rust">Leave a note for the writer</span>
+      <h2 class="display-m">Ridden this road? Got a chai tip? Tell me.</h2>
+      <form name="story-notes" method="POST" action="/thanks/note/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="story-notes">
+        <input type="hidden" name="story" value="{slug}">
+        <p class="hp"><label>Don’t fill this in: <input name="bot-field"></label></p>
+        <div class="reply__row">
+          <label><span class="label">Your name</span><input name="name" required maxlength="80"></label>
+          <label><span class="label">Email (never shown)</span><input type="email" name="email" maxlength="120"></label>
+        </div>
+        <label><span class="label">Your note</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+        <button class="btn" type="submit">Send note</button>
+      </form>
+    </section>
   </div>
 </article>
 <section class="section section--deep">
@@ -568,11 +673,57 @@ def page_story(s, stories, settings):
 </section>""".format(catslug=slugify(s.get("category", "")), cat=esc(s.get("category", "")),
                      title=italicise(s.get("title"), s.get("title_italic")),
                      deck='<p class="deck">%s</p>' % esc(s["deck"]) if s.get("deck") else "",
-                     date=fmt_date(s["date_obj"]), rt=" · %s" % esc(s["read_time"]) if s.get("read_time") else "",
+                     date=fmt_date(s["date_obj"]), rt=esc(s.get("read_time", "")),
                      img=esc(s.get("image")), alt=esc(s.get("image_alt", "")), cap=hero_cap, log=log,
                      content=markdown(s.get("body", "")), margin=margin, tags=tag_html, ig=INSTAGRAM,
-                     related="".join(card(x) for x in related))
-    return layout(s.get("title", "Story"), body, settings, active="Stories", description=s.get("excerpt", ""))
+                     related="".join(card(x) for x in related), share=share_bar(s, settings), pn=pn, slug=esc(s["slug"]))
+    return layout(s.get("title", "Story"), body, settings, active="Stories", description=s.get("excerpt", ""),
+                  image=s.get("image", ""), path=story_url(s), og_type="article", jsonld=jsonld, body_class="is-story")
+
+
+def page_listing(kicker, heading, intro, items, settings, path, title):
+    body = """
+<section class="wrap" style="padding-block:88px 128px">
+  <div class="section-head">
+    <div><a class="label rust" href="/stories/" style="text-decoration:none">{kicker}</a><h1 class="display-xl">{heading}</h1>{intro}</div>
+    <span class="label">{n} {word}</span>
+  </div>
+  <div class="cards">{cards}</div>
+</section>""".format(kicker=esc(kicker), heading=heading, intro='<p class="muted">%s</p>' % esc(intro) if intro else "",
+                     n=len(items), word="story" if len(items) == 1 else "stories", cards="".join(card(s) for s in items))
+    return layout(title, body, settings, active="Stories", path=path)
+
+
+def page_search(settings):
+    body = """
+<section class="wrap search" style="padding-block:88px 128px">
+  <span class="label rust">Search the journal</span>
+  <h1 class="display-xl">Looking for a <em>road?</em></h1>
+  <label class="search__field"><span class="hp">Search</span>
+    <input type="search" id="q" placeholder="Try “fog”, “chai”, “Konkan”…" autocomplete="off" autofocus>
+  </label>
+  <p class="label" id="search-status" aria-live="polite"></p>
+  <div class="cards" id="results"></div>
+</section>"""
+    return layout("Search", body, settings, path="/search/", body_class="is-search")
+
+
+def search_index(stories):
+    def plain(md):
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", md)
+        t = re.sub(r"[#>*_\[\]()`-]", " ", t)
+        return re.sub(r"\s+", " ", t).strip()
+    return json.dumps([{
+        "title": s.get("title"), "url": story_url(s), "excerpt": s.get("excerpt", ""), "image": s.get("image", ""),
+        "category": s.get("category", ""), "tags": s.get("tags") or [], "read_time": s.get("read_time", ""),
+        "date": fmt_date(s["date_obj"]), "text": plain(s.get("body", ""))[:4000],
+    } for s in stories], ensure_ascii=False)
+
+
+def sitemap(urls, settings):
+    base = settings.get("site_url", "").rstrip("/")
+    items = "".join("<url><loc>%s</loc>%s</url>" % (esc(base + u), ("<lastmod>%s</lastmod>" % d) if d else "") for u, d in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>' % items
 
 
 def page_about(settings):
@@ -629,7 +780,7 @@ def page_about(settings):
   </div>
 </section>""".format(intro=esc(about.get("intro", "")), paras=paras, beliefs=beliefs, spec=spec, offers=offers, contact=contact,
                      email_txt=(esc(email) + " · ") if email else "", ig=INSTAGRAM)
-    return layout("About", body, settings, active="About", description=about.get("intro", ""))
+    return layout("About", body, settings, active="About", description=about.get("intro", ""), image="/img/portrait.jpg", path="/about/")
 
 
 def page_simple(title, kicker, heading, text, settings):
@@ -668,11 +819,33 @@ def main():
     for s in stories:
         write("stories/%s/index.html" % s["slug"], page_story(s, stories, settings))
     write("about/index.html", page_about(settings))
+    write("search/index.html", page_search(settings))
+    write("search.json", search_index(stories))
+    urls = [("/", None), ("/stories/", None), ("/about/", None)] + [(story_url(x), x["date_obj"].isoformat()) for x in stories]
+    cats = {}
+    tags = {}
+    for x in stories:
+        if x.get("category"):
+            cats.setdefault(x["category"], []).append(x)
+        for t in x.get("tags") or []:
+            tags.setdefault(t, []).append(x)
+    for c, items in cats.items():
+        path = "/category/%s/" % slugify(c)
+        write(path[1:] + "index.html", page_listing("Stories / category", "%s" % esc(c), "", items, settings, path, c))
+        urls.append((path, None))
+    for t, items in tags.items():
+        path = "/tags/%s/" % slugify(t)
+        write(path[1:] + "index.html", page_listing("Stories / tag", "#%s" % esc(t), "", items, settings, path, "#" + t))
+        urls.append((path, None))
     write("thanks/index.html", page_simple("Thanks", "You’re on the pillion list", "See you <em>on Sunday.</em>",
                                            "The first Sunday Sidecar will land in your inbox soon. Pack snacks.", settings))
+    write("thanks/note/index.html", page_simple("Thanks", "Note received", "Thank you, <em>fellow rider.</em>",
+                                                "Your note just landed in my inbox. I read every single one — usually with chai.", settings))
     write("404.html", page_simple("Lost", "Error 404 · wrong turn", "This road <em>doesn’t exist.</em>",
                                   "Even Google Maps gets it wrong sometimes. Let’s get you back on the highway.", settings))
     write("rss.xml", rss(stories, settings))
+    write("sitemap.xml", sitemap(urls, settings))
+    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n" % settings.get("site_url", "").rstrip("/"))
     print("Built %d stories, %d notes into dist/" % (len(stories), len(notes)))
 
 
