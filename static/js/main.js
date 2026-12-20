@@ -170,7 +170,7 @@
   }
 
   // 2. Stickers drift with scroll + 6. tapes skew with scroll speed
-  var floaters = Array.prototype.slice.call(document.querySelectorAll(".emoji, .sticker, .tag-sticker, .hot, .pill"));
+  var floaters = Array.prototype.slice.call(document.querySelectorAll(".emoji, .sticker, .tag-sticker"));
   floaters.forEach(function (el, n) { el.dataset.speed = ((n % 4) + 1) * (n % 2 ? -0.05 : 0.07); });
   var tapes = document.querySelector(".tape");
   var lastY = scrollY, vel = 0, ticking = false;

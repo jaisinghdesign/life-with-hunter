@@ -19,7 +19,7 @@ DIST = os.path.join(ROOT, "dist")
 
 SITE_NAME = "Life with Hunter"
 INSTAGRAM = "https://www.instagram.com/whatever.sassy/"
-ASSET_VERSION = "10"
+ASSET_VERSION = "11"
 
 
 def esc(s):
