@@ -1,10 +1,12 @@
 # Decap CMS — the writing desk at /admin
-# Sign-in: GitHub via Netlify's OAuth provider. Replace OWNER/REPO below
-# with the GitHub repository that holds this site.
+# Sign-in: GitHub, through the site's own handler (netlify/functions/auth.mjs
+# and callback.mjs). It needs GITHUB_CLIENT_SECRET set in Netlify.
 backend:
   name: github
   repo: jaisinghdesign/life-with-hunter
   branch: main
+  base_url: https://life-with-hunter.netlify.app
+  auth_endpoint: api/auth
   commit_messages:
     create: "New {{collection}}: {{slug}}"
     update: "Update {{collection}}: {{slug}}"
