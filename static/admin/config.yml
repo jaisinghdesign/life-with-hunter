@@ -1,6 +1,6 @@
 # Decap CMS — the writing desk at /admin
-# Sign-in: GitHub, through the site's own handler (netlify/functions/auth.mjs
-# and callback.mjs). It needs GITHUB_CLIENT_SECRET set in Netlify.
+# Sign-in: GitHub device flow via the site's own handler (netlify/functions/auth.mjs
+# and device.mjs). No client secret needed: she types a short code on GitHub.
 backend:
   name: github
   repo: jaisinghdesign/life-with-hunter
