@@ -30,11 +30,16 @@ button,a.btn{display:inline-flex;justify-content:center;align-items:center;gap:8
     c.innerHTML = '<h1>One quick step</h1><p class="muted">Enter this code on GitHub to unlock the writing desk.</p>' +
       '<div class="code" id="code"></div>' +
       '<button class="copy" id="cp">Copy code</button>' +
-      '<a class="btn go" id="go" target="_blank" rel="noopener">Open GitHub →</a>' +
-      '<p class="muted" id="s" style="margin-top:16px">Waiting for you to approve on GitHub…</p>';
+      '<button class="go" id="go">Open GitHub →</button>' +
+      '<p class="muted" id="s" style="margin-top:16px">Keep this window open — it finishes by itself once you approve on GitHub.</p>';
     s = document.getElementById("s");
     document.getElementById("code").textContent = d.user_code;
-    document.getElementById("go").href = d.verification_uri || "https://github.com/login/device";
+    var vurl = d.verification_uri || "https://github.com/login/device";
+    document.getElementById("go").onclick = function () {
+      // open GitHub in its own window so this one keeps waiting for the approval
+      var w = window.open(vurl, "lwh_github", "popup,width=520,height=720");
+      if (!w) { this.textContent = "Open github.com/login/device in a new tab"; }
+    };
     document.getElementById("cp").onclick = function () { var b = this; navigator.clipboard.writeText(d.user_code).then(function () { b.textContent = "Copied ✓"; }, function () { b.textContent = "Select the code above"; }); };
     var wait = (d.interval || 5) * 1000, until = Date.now() + (d.expires_in || 900) * 1000;
     (function poll() {
