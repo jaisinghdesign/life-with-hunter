@@ -113,7 +113,7 @@ collections:
             name: instagram_posts
             widget: list
             required: false
-            hint: "Open a post on Instagram, tap ⋯ → Copy link, and paste it here. Shown on the home page with captions and likes."
+            hint: "Filled in automatically twice a day with your newest public posts, so changes made here are replaced."
             field: { label: Post link, name: url, widget: string }
           - label: Instagram grid photos
             name: instagram_images
