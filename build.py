@@ -629,7 +629,7 @@ def page_story(s, stories, settings):
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": s.get("title"), "description": s.get("excerpt", ""),
         "image": base + s.get("image", ""), "datePublished": s["date_obj"].isoformat(),
-        "author": {"@type": "Person", "name": "Sakshi Mogal", "alternateName": "whatever.sassy", "url": INSTAGRAM},
+        "author": {"@type": "Person", "name": "The girl on the Hunter", "alternateName": "whatever.sassy", "url": INSTAGRAM},
         "publisher": {"@type": "Organization", "name": SITE_NAME},
         "mainEntityOfPage": base + story_url(s),
     }
@@ -657,7 +657,7 @@ def page_story(s, stories, settings):
     <div class="chips" style="margin:0">{tags}</div>
     <div class="author">
       <img src="/img/portrait.jpg" alt="">
-      <div><span class="label rust">Written by</span><h3>Sakshi Mogal</h3><p class="muted">Data analyst by day, rider and writer by weekend. Pune-based. Collects ghats, chai stops and unsolicited advice from petrol pump uncles.</p></div>
+      <div><span class="label rust">Written by</span><h3>The girl on the Hunter</h3><p class="muted">Anonymous by choice, rider and writer by weekend. Collects ghats, chai stops and unsolicited advice from petrol pump uncles.</p></div>
       <a class="btn" href="{ig}" rel="noopener">Follow</a>
     </div>
     {pn}
@@ -748,6 +748,8 @@ def page_about(settings):
     hobbies = "".join('<div class="hobby"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(h.get("title")), esc(h.get("text"))) for i, h in enumerate(about.get("hobbies", [])))
     day = "".join('<li><span class="day__time">%s</span><span>%s</span></li>' % (esc(x.get("time")), esc(x.get("text"))) for x in about.get("day", []))
     timeline = "".join('<li class="tl"><span class="tl__when">%s</span><div><h3>%s</h3><span class="label">%s</span><p>%s</p></div></li>' % (esc(x.get("when")), esc(x.get("title")), esc(x.get("place")), esc(x.get("note"))) for x in about.get("timeline", []))
+    if timeline:
+        timeline = '  <div class="timeline-wrap">\n    <h3 class="display-m">The CV, <em>but make it fun</em></h3>\n    <ol class="timeline">%s</ol>\n  </div>\n' % timeline
     skills = "".join('<span class="skill">%s</span>' % esc(x) for x in about.get("skills", []))
     favs = "".join('<div class="fav"><span class="label">%s</span><b>%s</b></div>' % (esc(x.get("label")), esc(x.get("value"))) for x in about.get("favourites", []))
     offers = "".join('<div class="offer"><b>%02d</b><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(o.get("title")), esc(o.get("text"))) for i, o in enumerate(about.get("offers", [])))
@@ -763,7 +765,7 @@ def page_about(settings):
   </div>
   <div class="portrait">
     <img src="/img/portrait.jpg" alt="The rider leaning on her motorcycle, helmet under her arm">
-    <div class="badge"><span class="label">Pune, India</span><span class="label">Female rider · Hunter 350</span></div>
+    <div class="badge"><span class="label">Name: classified</span><span class="label">Female rider · Hunter 350</span></div>
   </div>
 </div>
 <section class="wrap">
@@ -776,17 +778,13 @@ def page_about(settings):
   <div class="split" style="padding-block:112px">
     <div style="display:flex;flex-direction:column;gap:12px"><span class="label rust">02 — Quick facts</span><h2 class="display-l">The <em>need-to-know</em></h2><aside class="facts-card"><dl class="facts">{facts}</dl></aside></div>
     <div style="display:flex;flex-direction:column;gap:28px">
-      <span class="label rust">03 — The day job</span>
-      <h2 class="display-l">Nine to six, <em>then the long way home</em></h2>
+      <span class="label rust">03 — The mystery</span>
+      <h2 class="display-l">No name, <em>just the road</em></h2>
       <div class="prose"><p>{job}</p></div>
       <div class="skills">{skills}</div>
     </div>
   </div>
-  <div class="timeline-wrap">
-    <h3 class="display-m">The CV, <em>but make it fun</em></h3>
-    <ol class="timeline">{timeline}</ol>
-  </div>
-</section>
+{timeline}</section>
 <section class="section section--deep">
   <div class="wrap">
     <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"><span class="label rust">04 — Off the bike</span><h2 class="display-xl">Things I do when I’m <em>not riding</em></h2></div>
