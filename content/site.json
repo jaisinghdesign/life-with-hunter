@@ -70,9 +70,9 @@
     "/img/portrait.jpg"
   ],
   "about": {
-    "intro": "I’m a Pune-based rider who started writing because Instagram captions kept running out of space. This is where the long versions live — the ghats, the fog, the chai, the strangers, and the slow, stubborn joy of seeing India from the saddle.",
+    "intro": "I’m an anonymous girl on a motorcycle who started writing because Instagram captions kept running out of space. This is where the long versions live — the ghats, the fog, the chai, the strangers, and the slow, stubborn joy of seeing India from the saddle.",
     "story": [
-      "It started with office commutes — lanyard on, helmet on, Pune traffic doing its thing. Then one Saturday I took the long way home. Then the long way became Tamhini. Then Tamhini became a habit.",
+      "It started with everyday commutes — helmet on, visor down, city traffic doing its thing. Then one Saturday I took the long way home. Then the long way became Tamhini. Then Tamhini became a habit.",
       "These days I ride for the in-between bits: the chai tapri at the bottom of the ghat, the petrol pump uncle who now asks about Hunter by name, the group rides where two hundred strangers become friends by breakfast.",
       "I romanticise everything. The potholes, the fog, the 6am alarms. It’s a premium subscription to delusion and honestly? Best money I’ve never spent."
     ],
@@ -142,27 +142,23 @@
     "quick_facts": [
       {
         "label": "Name",
-        "value": "Sakshi Mogal"
+        "value": "Classified. Hunter knows."
+      },
+      {
+        "label": "Goes by",
+        "value": "The girl on the Hunter"
       },
       {
         "label": "Based in",
-        "value": "Pune, India"
+        "value": "Wherever the last chai stop was"
       },
       {
-        "label": "Day job",
-        "value": "Data Analyst @ Credibl"
-      },
-      {
-        "label": "Works",
-        "value": "Hybrid — laptop some days, office others"
-      },
-      {
-        "label": "Studied",
-        "value": "B.E. Computer Science, SPPU · First Class"
+        "label": "Natural habitat",
+        "value": "Ghats, fog, petrol pumps"
       },
       {
         "label": "Superpower",
-        "value": "Turning messy data into smart decisions"
+        "value": "Turning wrong turns into good stories"
       },
       {
         "label": "Chai or coffee",
@@ -173,7 +169,7 @@
         "value": "2023"
       }
     ],
-    "job": "By day I’m a Data Analyst at Credibl in Pune — the person who takes raw, messy data and turns it into dashboards, trends and decisions people can actually use. Before that I spent seven months as a Data Science Intern at Futurion Tech, doing exploratory analysis, machine learning and a little NLP in Python. My toolkit is SQL, Python, Power BI, Tableau, Excel and statistics. Data cleaning is weirdly therapeutic, and storytelling is the best part — which, honestly, is the same thing I do here, just with ghats instead of KPIs.",
+    "job": "You won’t find my name here, and that’s on purpose. With the visor down I’m not anyone’s job title, surname or LinkedIn profile. I’m just a girl on a black motorcycle, taking the long way home. Staying anonymous lets me write the honest version: the wrong turns, the wobbly U-turns, the happy crying in the fog. The stories are real. The rider is real. The name stays under the helmet.",
     "hobbies": [
       {
         "title": "Riding, obviously",
@@ -188,8 +184,8 @@
         "text": "Helmet-cam POVs, golden-hour roadside shots and far too many photos of Hunter."
       },
       {
-        "title": "Data, for fun",
-        "text": "Yes, really. Odometer logs, fuel spreadsheets and a chai-stop dashboard nobody asked for."
+        "title": "Keeping count",
+        "text": "Odometer logs, fuel bills and a running chai tally nobody asked for."
       }
     ],
     "day": [
@@ -199,11 +195,11 @@
       },
       {
         "time": "8:30",
-        "text": "Lanyard on, helmet on, Pune traffic on."
+        "text": "Helmet on, visor down, traffic on."
       },
       {
         "time": "9:30",
-        "text": "SQL queries, Power BI dashboards and ‘can you pull this number real quick?’ at Credibl."
+        "text": "Regular-person mode. Nobody suspects a thing."
       },
       {
         "time": "13:30",
@@ -244,44 +240,14 @@
         "value": "[e.g. Manali → Leh]"
       }
     ],
-    "timeline": [
-      {
-        "when": "2021 – 2024",
-        "title": "B.E. Computer Science",
-        "place": "Savitribai Phule Pune University",
-        "note": "Graduated First Class. Learned to code; also learned every chai tapri near campus."
-      },
-      {
-        "when": "Sep 2024 – Mar 2025",
-        "title": "Data Science Intern",
-        "place": "Futurion Tech · Remote",
-        "note": "Python, exploratory data analysis, machine learning and NLP."
-      },
-      {
-        "when": "Mar 2025 – now",
-        "title": "Data Analyst",
-        "place": "Credibl · Pune, hybrid",
-        "note": "SQL, statistics and Power BI dashboards that turn raw data into smart decisions."
-      },
-      {
-        "when": "Every weekend",
-        "title": "Rider & writer",
-        "place": "Life with Hunter",
-        "note": "Ghats, monsoon fog, chai stops — and this journal."
-      }
-    ],
+    "timeline": [],
     "skills": [
-      "SQL",
-      "Python",
-      "Power BI",
-      "Tableau",
-      "Advanced Excel",
-      "Statistics",
-      "Machine learning",
-      "NLP",
-      "Data storytelling",
       "Ghat navigation",
-      "Chai reviewing"
+      "Chai reviewing",
+      "Fog appreciation",
+      "Pothole poetry",
+      "Long-way-home planning",
+      "Petrol pump small talk"
     ]
   },
   "instagram_posts": [
