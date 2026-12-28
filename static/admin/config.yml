@@ -131,10 +131,11 @@ collections:
                 fields:
                   - { label: Label, name: label, widget: string }
                   - { label: Value, name: value, widget: string }
-              - { label: About the day job, name: job, widget: text }
+              - { label: Why anonymous (section 03), name: job, widget: text }
               - { label: Skills, name: skills, widget: list }
               - label: Career timeline
                 name: timeline
+                required: false
                 widget: list
                 fields:
                   - { label: When, name: when, widget: string }
